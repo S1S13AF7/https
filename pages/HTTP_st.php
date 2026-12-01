@@ -1,11 +1,8 @@
 <?php
 # HTTP status codes generator (legacy & monochrome friendly)
 
-$HTTP_status_code = isset($_GET['code']) ? (int)$_GET['code'] : 200;
+$HTTP_status_code = isset($_GET['code']) ? (int)@$_GET['code'] : 200;
 
-$HTTP_status_code = (int) @$_GET['code'];
-if(!isset($_GET['code'])) {
-$HTTP_status_code = '200'; }
 $status_code[0]   = 'Unknown';
 $status_code[100] = 'Continue';
 $status_code[101] = 'Switching Protocols';
@@ -72,12 +69,93 @@ $status_code[510] = 'Not Extended';
 $status_code[511] = 'Network Authentication Required';
 /*	https://en.wikipedia.org/wiki/List_of_HTTP_status_codes	*/
 /*	https://developer.mozilla.org/ru/docs/Web/HTTP/Status	*/
-$correct = (isset($_GET['code']) && isset($status_code[$HTTP_status_code]))?true:false;
-$return = false;
 
 $is_known = isset($status_code[$HTTP_status_code]);
 $status_text = $is_known ? $status_code[$HTTP_status_code] : 'Unknown';
-$proto = isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1';
+
+$status_ver[0]   = '1.0';
+$status_ver[100] = '1.1';
+$status_ver[101] = '1.1';
+$status_ver[102] = '1.1';
+$status_ver[103] = '2.0';
+$status_ver[200] = '1.0';
+$status_ver[201] = '1.0';
+$status_ver[202] = '1.0';
+$status_ver[203] = '1.1';
+$status_ver[204] = '1.0';
+$status_ver[205] = '1.1';
+$status_ver[206] = '1.1';
+$status_ver[207] = '1.1';
+$status_ver[208] = '1.1';
+$status_ver[226] = '1.1';
+$status_ver[300] = '1.0';
+$status_ver[301] = '1.0';
+$status_ver[302] = '1.0';
+$status_ver[303] = '1.1';
+$status_ver[304] = '1.0';
+$status_ver[305] = '1.1';
+$status_ver[306] = '1.1';
+$status_ver[307] = '1.1';
+$status_ver[308] = '1.1';
+$status_ver[400] = '1.0';
+$status_ver[401] = '1.0';
+$status_ver[402] = '1.0';
+$status_ver[403] = '1.0';
+$status_ver[404] = '1.0';
+$status_ver[405] = '1.1';
+$status_ver[406] = '1.1';
+$status_ver[407] = '1.1';
+$status_ver[408] = '1.1';
+$status_ver[409] = '1.1';
+$status_ver[410] = '1.1';
+$status_ver[411] = '1.1';
+$status_ver[412] = '1.1';
+$status_ver[413] = '1.1';
+$status_ver[414] = '1.1';
+$status_ver[415] = '1.1';
+$status_ver[416] = '1.1';
+$status_ver[417] = '1.1';
+$status_ver[418] = '1.1';
+$status_ver[421] = '2.0';
+$status_ver[422] = '1.1';
+$status_ver[423] = '1.1';
+$status_ver[424] = '1.1';
+$status_ver[425] = '2.0';
+$status_ver[426] = '1.1';
+$status_ver[428] = '1.1';
+$status_ver[429] = '1.1';
+$status_ver[431] = '1.1';
+$status_ver[451] = '1.1';
+$status_ver[500] = '1.0';
+$status_ver[501] = '1.0';
+$status_ver[502] = '1.0';
+$status_ver[503] = '1.0';
+$status_ver[504] = '1.0';
+$status_ver[505] = '1.1';
+$status_ver[506] = '1.1';
+$status_ver[507] = '1.1';
+$status_ver[508] = '1.1';
+$status_ver[510] = '1.1';
+$status_ver[511] = '1.1';
+
+$min_ver=isset($status_ver[$HTTP_status_code])?$status_ver[$HTTP_status_code]:2;
+
+$raw_proto = isset($_SERVER['SERVER_PROTOCOL'])
+	? trim((string)$_SERVER['SERVER_PROTOCOL']) : '';
+$valid_protos = [
+	'HTTP/1.0' => '1.0',
+	'HTTP/1.1' => '1.1',
+	'HTTP/2'   => '2.0',
+	'HTTP/2.0' => '2.0',
+	'HTTP/3'   => '3.0',
+];
+
+if (isset($valid_protos[$raw_proto])
+	&& version_compare($valid_protos[$raw_proto], $min_ver, '>=')) {
+	$proto = $raw_proto;
+} else {
+	$proto = ($min_ver === '2.0') ? 'HTTP/2' : 'HTTP/' . $min_ver;
+}
 
 header("$proto $HTTP_status_code $status_text");
 header('Cache-Control: no-store, no-cache, must-revalidate', true);
@@ -109,4 +187,5 @@ echo '<?xml version="1.0" encoding="utf-8"?>';
 		<a href="../" title="level up" style="color:#38599E;text-decoration:none;">..</a>
 	</div>
 </body>
-</html>
+</html><?php
+# EOF#
