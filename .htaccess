@@ -75,11 +75,6 @@ Options +FollowSymLinks
 	Require all denied
 </FilesMatch>
 
-# явно дозволяємо сторінки, текстовички, стилі, xml, py та hosts
-<FilesMatch "^(?!.*conf)(?:.+\.(?:php|x?html?|txt|css|xml|py)|hosts)$">
-	Require all granted
-</FilesMatch>
-
 # перевизначаємо сторінки помилок:
 ErrorDocument 401 /pages/HTTP_st.php?code=401
 ErrorDocument 402 /pages/HTTP_st.php?code=402
@@ -135,4 +130,4 @@ ErrorDocument 504 /pages/HTTP504.html
 	RewriteRule ^([^/]+)$ pages/$1 [L,QSA]
 </IfModule>
 
-# last upd: 02.12.2k26 05:05 [Europe/Kyiv], @S1S13AF7.
+# last upd: 02.12.2k26 05:11 [Europe/Kyiv], @S1S13AF7.
