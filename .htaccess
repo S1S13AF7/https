@@ -1,7 +1,7 @@
 # кодування документів
 AddDefaultCharset utf-8
 
-# індексні файли та приховані розширення
+# індексні файли (у порядку спадання пріоритету)
 DirectoryIndex iNdex.php index.php index.xhtml index.html index.htm
 IndexIgnore *.bak desktop.ini *.i* *.gz *.htaccess *.log *.tar *.xml
 IndexIgnore HTTP*.* *.sq* *.db *.tmp *.css *.shtml *Коп*.*
@@ -65,8 +65,8 @@ Options +FollowSymLinks
 	AddDescription "apk file" .apk
 </IfModule>
 
-# закриваємо доступ до прихованих файлів, бекапів, БД та будь-яких конфігів
-<FilesMatch "(?:^\.|\.(?:bak|tmp|sqlite|sqlite3|db|ini|inf.*)$|conf)">
+# закриваємо доступ до прихованих файлів, бекапів, БД, логів та конфігів
+<FilesMatch "(?:^\.|\.(?:bak|tmp|log|sql|sqlite|sqlite3|db|ini|inf.*|conf|cfg)$|^config\.)">
 	Require all denied
 </FilesMatch>
 
@@ -130,4 +130,4 @@ ErrorDocument 504 /pages/HTTP504.html
 	RewriteRule ^([^/]+)$ pages/$1 [L,QSA]
 </IfModule>
 
-# last upd: 02.12.2k26 04:40 [Europe/Kyiv], @S1S13AF7.
+# last upd: 02.12.2k26 05:00 [Europe/Kyiv], @S1S13AF7.
