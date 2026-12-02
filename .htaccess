@@ -7,11 +7,6 @@ IndexIgnore *.bak desktop.ini *.i* *.gz *.htaccess *.log *.tar *.xml
 IndexIgnore HTTP*.* *.sq* *.db *.tmp *.css *.shtml *Коп*.*
 IndexIgnore *.py *conf* *.ini *.inf*
 
-# закриваємо доступ до прихованих файлів, бекапів, БД, логів та конфігів
-<FilesMatch "(?:^\.|\.(?:bak|tmp|log|sql|sqlite|sqlite3|db|ini|inf.*|conf|cfg)$|^config\.)">
-	Require all denied
-</FilesMatch>
-
 # часовий пояс оточення
 #SetEnv TZ "Europe/Kiev"
 SetEnv TZ "Europe/Kyiv"
@@ -130,4 +125,4 @@ ErrorDocument 504 /pages/HTTP504.html
 	RewriteRule ^([^/]+)$ pages/$1 [L,QSA]
 </IfModule>
 
-# last upd: 02.12.2k26 05:11 [Europe/Kyiv], @S1S13AF7.
+# last upd: 02.12.2k26 05:13 [Europe/Kyiv], @S1S13AF7.
