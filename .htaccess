@@ -3,7 +3,9 @@ AddDefaultCharset utf-8
 
 # індексні файли та приховані розширення
 DirectoryIndex iNdex.php index.php index.xhtml index.html index.htm
-IndexIgnore *.bak *.i* *.htaccess *.log *.xml HTTP*.* *.tmp *.css *.shtml *Коп*.*
+IndexIgnore *.bak desktop.ini *.i* *.gz *.htaccess *.log *.tar *.xml
+IndexIgnore HTTP*.* *.sq* *.db *.tmp *.css *.shtml *Коп*.*
+IndexIgnore *.py *.txt hosts *conf* *.ini *.inf*
 
 # часовий пояс оточення
 #SetEnv TZ "Europe/Kiev"
@@ -28,8 +30,12 @@ Options +FollowSymLinks
 <IfModule mod_autoindex.c>
 	IndexOptions Charset=UTF-8 FancyIndexing FoldersFirst HTMLtable \
 		IgnoreCase NameWidth=* DescriptionWidth=* XHTML
-	IndexOrderDefault Ascending Name
+	IndexStyleSheet "/pages/index.css"
+	IndexOrderDefault Descending Date
+	############################################################################
+	AddDescription "hostsfile" hosts
 	AddDescription "txt file" .txt
+	AddDescription "gp5 file" .gp*
 	AddDescription "rtf file" .rtf
 	AddDescription "xls file" .xls .xlsx
 	AddDescription "doc file" .doc .docx
@@ -51,18 +57,22 @@ Options +FollowSymLinks
 	AddDescription "png file" .png
 	AddDescription "webp file" .webp
 	AddDescription "gif file" .gif
+	AddDescription "flv file" .flv
+	AddDescription "fla file" .fla
 	AddDescription "exe file" .exe
+	AddDescription "com file" .com
+	AddDescription "jsp file" .jsp
 	AddDescription "apk file" .apk
 </IfModule>
 
-# закриваємо прямий доступ до прихованих файлів (.htaccess, .git, .env тощо)
-<FilesMatch "^\.">
+# закриваємо доступ до прихованих файлів, бекапів, БД та будь-яких конфігів
+<FilesMatch "(?:^\.|\.(?:bak|tmp|sqlite|sqlite3|db|ini|inf.*)$|conf)">
 	Require all denied
 </FilesMatch>
 
-# закриваємо прямий доступ до файлів баз даних і тимчасових файлів
-<FilesMatch "\.(sqlite|sqlite3|db|tmp)$">
-	Require all denied
+# явно дозволяємо сторінки, текстовички, стилі, xml, py та hosts
+<FilesMatch "^(?!.*conf)(?:.+\.(?:php|x?html?|txt|css|xml|py)|hosts)$">
+	Require all granted
 </FilesMatch>
 
 # перевизначаємо сторінки помилок:
@@ -120,4 +130,4 @@ ErrorDocument 504 /pages/HTTP504.html
 	RewriteRule ^([^/]+)$ pages/$1 [L,QSA]
 </IfModule>
 
-# last upd: 28.11.2k26 18:17 [Europe/Kyiv], @S1S13AF7.
+# last upd: 02.12.2k26 04:40 [Europe/Kyiv], @S1S13AF7.
