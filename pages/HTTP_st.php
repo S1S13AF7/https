@@ -175,7 +175,21 @@ echo '<?xml version="1.0" encoding="utf-8"?>';
 ?><!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head>
  <meta http-equiv="X-UA-Compatible" content="IE=edge;chrome=1" />
- <meta http-equiv="Content-Type" content="application/xhtml+xml; charset=utf-8"/>
+ <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+ <meta name="viewport" content="initial-scale=1,width=device-width" />
+ <meta name="supported-color-schemes" content="dark light" />
+ <meta name="color-scheme" content="dark light" />
+ <style type="text/css">
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;outline:none}
+html{line-height:1.15;-webkit-text-size-adjust:100%}
+@supports (color-scheme: dark light){
+	:root{--bg:#fafafa;--fg:#050505;--lnk:#0000ee}
+	@media (prefers-color-scheme: dark){
+		:root{--bg:#050505;--fg:#fafafa;--lnk:#808080}
+	}
+	body[style]{background:var(--bg) !important;color:var(--fg) !important}
+	a[style]{color:var(--lnk) !important}
+}</style>
 <title><?php echo "$HTTP_status_code $status_text"; ?></title>
 </head>
 <body style="background:#FFFFFF;color:#111111;font-family:Tahoma,Arial,sans-serif;margin:2% auto;max-width:320px;text-align:center;">
@@ -188,4 +202,5 @@ echo '<?xml version="1.0" encoding="utf-8"?>';
 	</div>
 </body>
 </html><?php
+exit();
 # EOF#
