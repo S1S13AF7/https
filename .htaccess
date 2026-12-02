@@ -3,9 +3,9 @@ AddDefaultCharset utf-8
 
 # індексні файли та приховані розширення
 DirectoryIndex iNdex.php index.php index.xhtml index.html index.htm
-IndexIgnore *.bak desktop.ini *.i* *.gz *.htaccess *.log *.tar *.xml
-IndexIgnore HTTP*.* *.sq* *.db *.tmp *.css *.shtml *Коп*.*
-IndexIgnore *.py *conf* *.ini *.inf*
+IndexIgnore *.bak *.css *.db *.gz *.htaccess *.i* *.inf* *.ini *.js
+IndexIgnore *.log *.py *.shtml *.sq* *.tar *.tmp *.xml *conf*
+IndexIgnore desktop.ini hosts HTTP*.* *Коп*.*
 
 # часовий пояс оточення
 #SetEnv TZ "Europe/Kiev"
@@ -19,7 +19,7 @@ SetEnv TZ "Europe/Kyiv"
 	php_flag display_errors off
 	# валідний для xhtml роздільник
 	php_value arg_separator.output &amp;
-	# кодування за замовчуванням
+	# вирішення проблем із кодуванням
 	php_value default_charset UTF-8
 </IfModule>
 
@@ -32,6 +32,8 @@ Options +FollowSymLinks
 		IgnoreCase NameWidth=* DescriptionWidth=* XHTML
 	IndexStyleSheet "/pages/index.css"
 	IndexOrderDefault Descending Date
+	#HeaderName /sys/inc/.header.shtml
+	#ReadmeName /sys/inc/.footer.shtml
 	############################################################################
 	AddDescription "hostsfile" hosts
 	AddDescription "txt file" .txt
@@ -65,8 +67,8 @@ Options +FollowSymLinks
 	AddDescription "apk file" .apk
 </IfModule>
 
-# закриваємо доступ до прихованих файлів, бекапів, БД, логів та конфігів
-<FilesMatch "(?:^\.|\.(?:bak|tmp|log|sql|sqlite|sqlite3|db|ini|inf.*|conf|cfg)$|^config\.)">
+# закриваємо доступ до прихованих файлів, бекапів, БД
+<FilesMatch "(?i)\.(?:bak|tmp|sql|db|ini|conf|cfg)$">
 	Require all denied
 </FilesMatch>
 
@@ -125,4 +127,4 @@ ErrorDocument 504 /pages/HTTP504.html
 	RewriteRule ^([^/]+)$ pages/$1 [L,QSA]
 </IfModule>
 
-# last upd: 02.12.2k26 05:13 [Europe/Kyiv], @S1S13AF7.
+# last upd: 02.12.2k26, @S1S13AF7.
